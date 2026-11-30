@@ -2776,6 +2776,13 @@ body {
 * {
     scrollbar-color: rgba(255, 255, 255, 0.35) rgba(0, 0, 0, 0.3) !important;
 }
+/*輸入框的游標跟著文字顏色。網站有些地方把 caret-color 寫死成深色（動畫瘋留言框是 #000 / --text-default-color），
+  文字改成白色後游標還是深色，在深色背景上幾乎看不到*/
+input,
+textarea,
+[contenteditable]:not([contenteditable="false"]) {
+    caret-color: currentColor !important;
+}
 
 /*彈出視窗（發表創作、發文預覽…）*/
 dialog.dialogify {
