@@ -808,7 +808,8 @@ div[data-template-id="#tagList"] .enter {
 .c-reply {
     background: rgba(0, 0, 0, 0) !important;
 }
-.c-reply span {
+.c-reply span,
+.dialogify .c-reply__item span {
     color: #fff;
 }
 .c-reply a[href] {
