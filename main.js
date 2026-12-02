@@ -2784,6 +2784,14 @@ textarea,
 [contenteditable]:not([contenteditable="false"]) {
     caret-color: currentColor !important;
 }
+/*輸入框的提示文字跟著文字顏色、半透明。原本是瀏覽器預設的 #757575 或網站寫死的深灰色，在深色背景上看不清楚。
+  動畫瘋留言框是 contenteditable，提示文字用 [data-placeholder] 的 ::before 畫出來*/
+input::placeholder,
+textarea::placeholder,
+[contenteditable][data-placeholder]::before {
+    color: inherit !important;
+    opacity: 0.5 !important;
+}
 
 /*彈出視窗（發表創作、發文預覽…）*/
 dialog.dialogify {
@@ -4867,11 +4875,6 @@ a[href] {
 }
 .anime_search-icon {
     background-color: rgba(0, 0, 0, 0) !important;
-}
-/*輸入框的提示文字（請輸入動畫名稱…）原本是深灰色*/
-input::placeholder,
-textarea::placeholder {
-    color: rgba(255, 255, 255, 0.5) !important;
 }
 .mainmenu a:hover {
     color: #87dfff !important;
