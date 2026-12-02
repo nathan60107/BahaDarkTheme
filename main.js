@@ -2967,6 +2967,28 @@ ul.socialShareMenu > li:hover {
 .tippy-box[data-theme~="light"][data-placement^="right"] > .tippy-arrow::before {
     border-right-color: #2d2d2d !important;
 }
+/*第三方腳本「巴哈姆特調整檢視回覆留言」：滑鼠移到留言的 tag 上時顯示被 tag 的留言，用的是舊版 tippy（v5）的 light 主題*/
+.tippy-tooltip.light-theme {
+    background-color: #2d2d2d !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.7) !important;
+    color: #fff !important;
+}
+.tippy-tooltip.light-theme > .tippy-backdrop {
+    background-color: #2d2d2d !important;
+}
+.tippy-tooltip.light-theme[data-placement^="top"] > .tippy-arrow {
+    border-top-color: #2d2d2d !important;
+}
+.tippy-tooltip.light-theme[data-placement^="bottom"] > .tippy-arrow {
+    border-bottom-color: #2d2d2d !important;
+}
+.tippy-tooltip.light-theme[data-placement^="left"] > .tippy-arrow {
+    border-left-color: #2d2d2d !important;
+}
+.tippy-tooltip.light-theme[data-placement^="right"] > .tippy-arrow {
+    border-right-color: #2d2d2d !important;
+}
 /*小屋按 GP 後的「贊助巴幣」金額按鈕*/
 .gp_donate .gp_donate_box a {
     background-color: rgba(0, 0, 0, 0.3) !important;
