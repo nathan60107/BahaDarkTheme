@@ -3527,6 +3527,11 @@ ul.search-dropdown li a:hover {
 .post-info label {
     color: rgba(255, 255, 255, 0.6) !important;
 }
+/*欄位的值（IP、發文時間）原本是深灰色*/
+.post-info li,
+.post-info p {
+    color: #fff !important;
+}
 /*文章列表下方推薦卡片，滑鼠移入時的標題顏色*/
 a:hover > .card__text {
     color: #87dfff !important;
