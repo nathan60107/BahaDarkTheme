@@ -2890,6 +2890,35 @@ input.gsc-input {
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
 }
+/* 2026-12 補強：留言的「插入圖片」視窗。網址分頁的白底輸入框、
+   原本深灰半透明幾乎看不到的說明文字（改上傳至小屋圖片空間、因應網頁瀏覽安全…），
+   小屋圖片分頁「顯示更多」後面的白色漸層 */
+.dialogify .uploadimage-url .form-control {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #fff !important;
+}
+.dialogify .post__text-small {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+.dialogify .uploadimage-home__btnbg {
+    background-image: linear-gradient(rgba(27, 27, 27, 0) 88%, rgba(27, 27, 27, 0.85) 92%, rgb(27, 27, 27) 96%) !important;
+}
+/* 2026-12 補強：留言的表情符號 / GIF / 貼圖面板。GIF 搜尋框原本是淺灰底黑字，
+   貼圖分類列左右的箭頭是白底（聊天室的貼圖列也是同一個元件） */
+.baha_gif .gif-search-input {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #fff !important;
+}
+.mes-sticker-slide .slick-arrow {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+}
+.mes-sticker-slide .slick-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
 /* 2026-11 補強：編輯器工具列滑鼠移入、點開才會出現的內容 */
 .top-editor__icongroup .editor-button,
 .top-editor__icongroup .dropdown-group {
