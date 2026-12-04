@@ -1,5 +1,7 @@
 # 【巴哈JS腳本】巴哈姆特深色主題
 
+還記得異音的深色主題嗎？它回來了
+---
 ## 安裝流程
 ### step 1：安裝Tampermonkey
 從[官網](https://www.tampermonkey.net/)找安裝
@@ -7,7 +9,7 @@
 （請務必使用Tampermonkey，其他腳本管理軟體未經測試不保證能執行。）
 
 ### step 2：安裝腳本
-點擊 https://greasyfork.org/zh-TW/scripts/（發布後補上）
+點擊 [https://greasyfork.org/zh-TW/scripts/609065-巴哈姆特深色主題](https://greasyfork.org/zh-TW/scripts/609065-巴哈姆特深色主題)
 點安裝腳本 > 安裝
 
 ### step3（Chrome使用者）
@@ -37,6 +39,10 @@
 ---
 
 ## 後記
+
+如果在使用上有遇到哪邊沒正確套色，或是哪邊的顏色不好看的都可以提出來讓我修正，雖然我已經用一陣子修了很多地方，但難免還是有漏，再麻煩各位回報
+※本腳本已經獲得了異音本人的授權可以進行後續維護
+
 歡迎裝我寫的其他腳本
 [小屋](https://home.gamer.com.tw/profile/index_creation.php?owner=nathan60107&folder=425332)
 https://greasyfork.org/zh-TW/users/223141-貝果
