@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.0
+// @version      1.0.1
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -2956,6 +2956,16 @@ ul.js-dropdown-list > li.is-active {
 .balloon-editor .editor-button {
     color: #fff !important;
 }
+/* 2026-12 補強：工具列的 SVG 圖示、選取文字時浮動工具列的字級選單文字，原本被網站的「.editor-tool__box *」
+   設成深灰，改跟著按鈕的文字顏色。文字 / 背景顏色按鈕下方的色條選色後會由網站以 inline fill 設定，不能蓋掉 */
+.editor-tool__box .editor-button :is(svg, svg *):not([style*="fill"]),
+.editor-tool__box .editor-button :is(i, a.js-link, a.js-link span) {
+    color: inherit !important;
+    fill: currentColor !important;
+}
+.editor-tool__box .editor-button:is(:hover, .is-active) {
+    color: #87dfff !important;
+}
 /*滑鼠移到說明連結時的提示框*/
 .popper-hover {
     background-color: rgba(45, 45, 45, 0.98) !important;
@@ -3475,14 +3485,17 @@ ul.socialShareMenu > li:hover {
 .hover\\:bg-f2-bg:hover {
     background-color: rgba(0, 0, 0, 0.4) !important;
 }
-/*彈出選單、黏在上方的分類列：背景太透明會看不清楚*/
+/*彈出選單、黏在上方的分類列：背景太透明會看不清楚。
+  .bg-floating-bg：新版發文編輯器的下拉選單（子板、類別、發文稱號）*/
 :is([role="dialog"], [role="menu"], [role="listbox"], [data-side]):is(.bg-base-bg, .bg-f1-bg, .bg-white),
 :is([role="dialog"], [role="menu"], [role="listbox"], [data-side]) > :is(.bg-base-bg, .bg-f1-bg, .bg-white),
+.bg-floating-bg,
 .data-\\[scrolled\\]\\:bg-f1-bg[data-scrolled] {
     background-color: rgba(45, 45, 45, 0.95) !important;
 }
 :is([role="dialog"], [role="menu"], [role="listbox"], [data-side]):is(.bg-base-bg, .bg-f1-bg, .bg-white),
-:is([role="dialog"], [role="menu"], [role="listbox"], [data-side]) > :is(.bg-base-bg, .bg-f1-bg, .bg-white) {
+:is([role="dialog"], [role="menu"], [role="listbox"], [data-side]) > :is(.bg-base-bg, .bg-f1-bg, .bg-white),
+.bg-floating-bg {
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
 }
 .text-light-textColor-secondary,
@@ -3601,6 +3614,10 @@ a:hover > .card__text {
 .ProseMirror.theme-dark {
     color: #fff !important;
 }
+/* 2026-12 補強：新版發文編輯器的預覽視窗，切到「暗」時外框原本仍是淺灰（明的時候維持原樣） */
+html:has(.ProseMirror.theme-dark) .bg-\\[\\#eee\\]:has(> iframe) {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+}
 
 /* 2026-11 補強：發文 / 回文頁面（post1.php），原腳本不套用 */
 .side_gray_box,
@@ -3634,6 +3651,17 @@ a:hover > .card__text {
 .dropdown-group-info .js-link {
     background-color: rgba(0, 0, 0, 0.4) !important;
     border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #fff !important;
+}
+/* 2026-12 補強：發文稱號、子板、分類、簽名檔下拉選單展開後的選項（原生選單原本是白底） */
+.main_editor_section select option {
+    background-color: #2d2d2d !important;
+    color: #fff !important;
+}
+/*沒選子板 / 分類就送出時的錯誤狀態，原本是淺粉紅底*/
+.main_editor_section .dropdown-group.dropdown-group-primary:is(.is-error, .is-warning) {
+    background-color: rgba(222, 36, 39, 0.25) !important;
+    border-color: #de2427 !important;
     color: #fff !important;
 }
 .dropdown-group-info .js-link span,
