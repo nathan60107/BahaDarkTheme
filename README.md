@@ -1,6 +1,6 @@
 # 巴哈姆特深色主題
 
-巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋、公會…）的深色主題，支援自訂與隨機背景圖片。本專案為 userscript，主要原始碼為本 repo 的 `main.js`。
+巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋、公會…）的深色主題，支援自訂與隨機背景圖片。本專案為 userscript，主要原始碼為本 repo 的 `BahaDarkTheme.user.js`。
 
 本腳本延續 [hbl917070（深海異音）](https://home.gamer.com.tw/hbl917070) 的「css-巴哈姆特深色主題」，經原作者同意後合併兩個原始腳本並繼續維護。感謝原作者多年來的維護。
 - 原作說明：https://home.gamer.com.tw/artwork.php?sn=2803391
@@ -45,11 +45,11 @@ npm install
 ```
 
 **快速開發流程（Chrome + Tampermonkey）**
-1. 確認腳本原始碼為本 repo 的 `main.js`（Windows 範例路徑：`C:\path\to\BahaDarkTheme\main.js`）。
+1. 確認腳本原始碼為本 repo 的 `BahaDarkTheme.user.js`（Windows 範例路徑：`C:\path\to\BahaDarkTheme\BahaDarkTheme.user.js`）。
 2. 開啟 Chrome，若尚未安裝 Tampermonkey 請先安裝。
 3. 允許 Tampermonkey 存取本機檔案：開啟 `chrome://extensions/`，找到 Tampermonkey，點選「詳細資料」，開啟「允許存取檔案網址」。
 4. 在 Tampermonkey 新增腳本（控制台 → 新增腳本），貼上下方的 header，並將 `@require` 的本機路徑改為你自己的絕對路徑。
-5. 儲存腳本。由於 `@require` 指向 `file:///` 網址，每次載入目標頁面時 Tampermonkey 都會從磁碟讀取 `main.js`，因此在外部修改檔案後重新整理巴哈姆特頁面即可看到變更。
+5. 儲存腳本。由於 `@require` 指向 `file:///` 網址，每次載入目標頁面時 Tampermonkey 都會從磁碟讀取 `BahaDarkTheme.user.js`，因此在外部修改檔案後重新整理巴哈姆特頁面即可看到變更。
 
 **Userscript header（貼到 Tampermonkey，並將 `file:///...` 改為你自己的絕對路徑）**
 
@@ -67,7 +67,7 @@ npm install
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
-// @require      file:///C:/path/to/BahaDarkTheme/main.js
+// @require      file:///C:/path/to/BahaDarkTheme/BahaDarkTheme.user.js
 // ==/UserScript==
 ```
 
