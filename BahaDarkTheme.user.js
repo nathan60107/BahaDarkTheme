@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.1
+// @version      1.0.2
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -3244,36 +3244,133 @@ ul.socialShareMenu > li:hover {
 `
 
   /**
-   * 2026-11 補強：巴哈改版後的新版頁首、左側選單、頁尾（巴哈首頁、小屋…共用）
+   * 2026-11 補強：巴哈改版後的新版頁首、左側選單、頁尾（巴哈首頁、哈啦區、小屋…共用）
    */
   const CSS_MAIN_NAV = `
-/*上方導覽列、左側選單*/
-.main-nav,
+/*上方導覽列：統一維持巴哈原本的藍綠色漸層（含原本白底的巴哈首頁與綠底的哈啦區 / 小屋）*/
+.main-nav {
+    background: linear-gradient(90deg, #11aac1, #117e96) !important;
+    color: #fff !important;
+}
+.main-nav__btn:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+/*左側選單*/
 .main-sidebar__left,
-.main-sidebar__brief,
-.sidenav-section__row {
+.main-sidebar__brief {
     background-color: rgba(45, 45, 45, 0.9) !important;
     color: #fff !important;
 }
-/*小屋的導覽列是藍綠色漸層*/
-.main-nav {
-    background-image: none !important;
+.sidenav-section__row,
+.sidenav-section__top,
+.sidenav-section__menu-icon {
+    background-color: rgba(0, 0, 0, 0) !important;
+    color: #fff !important;
+}
+.sidenav-section__row,
+.sidenav-section__top,
+.sidenav-section__shortcut,
+.sidenav-tippy-content .sidenav-tippy__item {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+/*左側選單最下面的「導航捷徑設定」，不透明才不會跟後面捲動的項目疊在一起*/
+.sidenav-section__row:has(.sidenav-section__setting) {
+    background-color: rgb(45, 45, 45) !important;
+}
+.main-nav__link {
+    color: #fff !important;
+}
+.main-nav__link:hover {
+    color: #d6f5ff !important;
 }
 .main-nav__member {
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
 }
-/*左側選單的灰色圖示*/
-.sidenav-section .sidenav__icon {
+/*左側選單的灰色圖示（含「我的哈拉板」右側的編輯圖示）*/
+.sidenav-section :is(.sidenav__icon, .service__icon) {
     filter: invert(1) hue-rotate(180deg) !important;
 }
+.sidenav-section__setting {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+.sidenav-section__setting:hover {
+    color: #87dfff !important;
+}
+.sidenav-section__setting .icon-setting {
+    filter: none !important;
+    background-color: rgba(255, 255, 255, 0.75) !important;
+}
+.sidenav-section__setting:hover .icon-setting {
+    background-color: #87dfff !important;
+}
+.sidenav-section .toggle__trigger .fa-angle-down {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.sidenav-section .tooltip:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+.sidenav-section .tooltip .icon-editboard::before,
+.sidenav-section .tooltip .icon-edit-shortcut::before {
+    border-top-color: rgba(0, 0, 0, 0.9) !important;
+}
+/*上方搜尋欄（含點入後的焦點狀態與「最近搜尋 / 熱門搜尋」下拉框）*/
 .main-nav__form {
     background-color: rgba(0, 0, 0, 0.4) !important;
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
 }
-/*左上角的 logo、右上角的通知圖示（用 mask 畫的，顏色就是背景色）*/
+/*global-nav.css 對 .global-container .main-nav-primary-color .main-nav__form.is-focus 用 !important 設成白底，權重要夠高才蓋得過去*/
+.global-container .main-nav-primary-color .main-nav__form.is-focus,
+.global-container .main-nav__form:has(.gsc-input:focus),
+.main-nav__form.is-focus,
+.main-nav__form:focus-within {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid #87dfff !important;
+}
+/*哈啦區原腳本有 #searchbox { background: rgba(255,255,255,0.4) !important }，在新版膠囊搜尋框裡要改透明*/
+.main-nav__form #searchbox {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.main-nav__form .gcse-bar .gcse-main .gsc-input-box table.gstl_50 td.gsib_a input.gsc-input::placeholder,
+.main-nav__form .gcse-bar .gcse-main .gsc-input-box table.gstl_50 td.gsib_a input.gsc-input:focus::placeholder,
+.main-nav__form .gsc-input input::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+    opacity: 1 !important;
+}
+.main-nav__form .gcse-bar .gcse-option .gcse-dropdown.gcse-suggest {
+    background-color: rgba(45, 45, 45, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+.main-nav__form .gcse-bar .gcse-option .gcse-dropdown.gcse-suggest .gcse-suggest-child h3 {
+    color: #fff !important;
+}
+.main-nav__form .gcse-bar .gcse-option .gcse-dropdown.gcse-suggest .gcse-suggest-child h3 a {
+    color: #87dfff !important;
+}
+.main-nav__form .gcse-bar .gcse-option .gcse-dropdown.gcse-suggest .gcse-suggest-tag a {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #87dfff !important;
+}
+.main-nav__form .gcse-bar .gcse-option .gcse-dropdown.gcse-suggest .gcse-suggest-tag a:hover {
+    background-color: #249db8 !important;
+    border-color: #87dfff !important;
+    color: #fff !important;
+}
+.search-mobile {
+    background-color: rgba(45, 45, 45, 0.95) !important;
+}
+.search-mobile__closed {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+/*左上角的漢堡選單、logo、右上角的通知 / 聊天圖示（用 mask 畫的，顏色就是背景色；只限定 mask 圖示，避免影響彈出選單裡用 background-image 的圖示）*/
 .main-nav__logo,
-.main-nav .tool__icon {
+.main-nav__toggle .icon-menu,
+.main-nav__btn .tool__icon,
+.main-nav .tool__icon:is(.icon-notice, .icon-im, .icon-search, .icon-closed) {
     background-color: #fff !important;
+}
+.main-nav__toggle .icon-menu {
+    background-image: none !important;
 }
 .main-nav .gsc-search-button svg {
     fill: #fff !important;
@@ -3290,7 +3387,8 @@ ul.socialShareMenu > li:hover {
     color: #fff !important;
 }
 .member-service__heading,
-.notice-popover__item {
+.notice-popover__item,
+.limited-story {
     border-color: rgba(255, 255, 255, 0.2) !important;
 }
 .member-service__heading,
@@ -3301,14 +3399,26 @@ ul.socialShareMenu > li:hover {
     color: #fff !important;
 }
 .chat__msg,
-.member-service__time {
+.chat-popover__chanel,
+.member-service__time,
+.limited-story__name,
+.chat-popover .list-empty__msg {
     color: rgba(255, 255, 255, 0.6) !important;
+}
+.limited-story__msg {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    color: #fff !important;
 }
 .notice-popover__title,
 .member-service__link,
+.notice-popover__item.is-active .notice-popover__tab,
+.notice-popover__tab:hover,
 .notice-popover__tab.is-active,
 .notice-popover__tab.active {
     color: #87dfff !important;
+}
+.notice-popover .tab__line {
+    background-color: #87dfff !important;
 }
 .member-service__item:hover {
     background-color: rgba(0, 0, 0, 0.4) !important;
@@ -3321,15 +3431,22 @@ ul.socialShareMenu > li:hover {
     border-color: rgba(255, 255, 255, 0.2) !important;
 }
 .member-service__toolbar {
-    background-color: rgba(0, 0, 0, 0.4) !important;
+    background-color: rgba(0, 0, 0, 0.6) !important;
     border-color: rgba(255, 255, 255, 0.2) !important;
 }
-.member-service .tool__icon {
-    background-color: rgba(255, 255, 255, 0.6) !important;
+.member-service__toolbar:hover .icon-volume,
+.member-service__item.mode-silent .icon-silent {
+    filter: invert(1) !important;
 }
 /*個人選單*/
 .member-popover__wrap {
     border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.member-popover__profile-content {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+.member-popover__metric:not(:last-child)::after {
+    background-color: rgba(255, 255, 255, 0.2) !important;
 }
 .member-popover__info,
 .member-popover__name,
@@ -3354,20 +3471,31 @@ ul.socialShareMenu > li:hover {
 .member-popover__link:hover {
     background-color: rgba(0, 0, 0, 0.4) !important;
 }
-.member-popover__finished {
+.member-popover__finished:not(.signed-in-no) {
     background-color: rgba(0, 0, 0, 0.4) !important;
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: rgba(255, 255, 255, 0.6) !important;
 }
-.member-service .member-popover__icon {
-    background-color: rgba(255, 255, 255, 0.8) !important;
+.member-popover__finished.signed-in-no {
+    border: 1px solid #ff8a80 !important;
+    color: #ff8a80 !important;
 }
-.member-service .btn.link__between {
-    background-color: rgba(45, 45, 45, 0.4) !important;
+.member-popover__btn-box {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+}
+/*個人選單的項目圖示已改為 background-image SVG，不能上 background-color（會出現白底方塊），改用 filter 反轉亮度*/
+.member-service .member-popover__icon {
+    background-color: rgba(0, 0, 0, 0) !important;
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+.member-service .btn.link__between,
+.member-service .btn.btn-outline {
+    background-color: rgba(0, 0, 0, 0.4) !important;
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
 }
-.member-service .btn.link__between:hover {
+.member-service .btn.link__between:hover,
+.member-service .btn.btn-outline:hover {
     border: 1px solid #87dfff !important;
     color: #87dfff !important;
 }
@@ -3423,6 +3551,9 @@ ul.socialShareMenu > li:hover {
 .sidenav-section__setting-text {
     color: #87dfff !important;
 }
+.sidenav-shortcut__btn {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
 
 /*右下角回到頂端*/
 .fixed-right .fixed-right__link,
@@ -3430,6 +3561,11 @@ ul.socialShareMenu > li:hover {
     background-color: rgba(45, 45, 45, 0.8) !important;
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
+}
+.fixed-right .fixed-right__link:hover,
+.fixed-right__link:hover {
+    border-color: #87dfff !important;
+    color: #87dfff !important;
 }
 `
 
@@ -3450,10 +3586,9 @@ ul.socialShareMenu > li:hover {
     --tw-primary: 36 157 184 !important;
 }
 
-/*最上面的導覽列、左側選單*/
+/*最上面的導覽列（統一維持巴哈原本的藍綠色漸層）、左側選單*/
 #global-nav {
-    background-image: none !important;
-    background-color: rgba(45, 45, 45, 0.9) !important;
+    background: linear-gradient(90deg, #11aac1, #117e96) !important;
 }
 [class*="_aside_"] {
     background-color: rgba(45, 45, 45, 0.9) !important;
@@ -3510,6 +3645,7 @@ ul.socialShareMenu > li:hover {
    */
   const CSS_FIXES = {
     forum: `
+${CSS_MAIN_NAV}
 ${CSS_NOW_CHAT}
 /* 2026-11 補強：文章頁右下角的「一樓 / 最新 / TOP / END」快捷按鈕 */
 .baha_quicktool .quicktool.jumpfloor button,
@@ -3548,13 +3684,26 @@ ${CSS_NOW_CHAT}
 table.gssb_c,
 table.gssb_c .gssb_e,
 table.gssb_c .gssb_m,
+table.gssb_c .gsc-completion-container,
 table.gssb_c td {
     background-color: rgba(45, 45, 45, 0.98) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
 }
 table.gssb_c .gssb_i td,
+table.gssb_c .gsc-completion-selected td,
 table.gssb_c tr:hover td {
     background-color: rgba(0, 0, 0, 0.6) !important;
+}
+#BH-slave .search-suggest .search-suggest-tag a {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #87dfff !important;
+}
+#BH-slave .search-suggest .search-suggest-tag a:hover {
+    background-color: #249db8 !important;
+    border-color: #87dfff !important;
+    color: #fff !important;
 }
 /*文章頁右側的「推 / 噓名單」*/
 #msgvotelist {
@@ -4916,7 +5065,7 @@ ${CSS_NOW_CHAT}
     // 動畫瘋
     ani: `
 /*動畫瘋的文字大多是 #2e2f31，先全部改成白色（:where 降低權重），下面再個別指定*/
-body :where(p, h1, h2, h3, h4, span, label, li, div, a, i) {
+body :where(p, h1, h2, h3, h4, h5, span, label, li, div, a, i) {
     color: #fff !important;
 }
 a[href] {
@@ -5237,6 +5386,108 @@ section > .service {
 }
 .index_new .gossip a {
     color: #87dfff !important;
+}
+/* 2026-12 補強：頁尾的 OTT 標誌與導覽列的 APP 圖示（原本是深色） */
+.ott-img {
+    background-image: url(https://i2.bahamut.com.tw/anime/OTT_white.svg) !important;
+}
+.mainmenu .btn-app-download svg path {
+    stroke: currentColor !important;
+}
+/* 2026-12 補強：新番授權情報頁（seasonal.php，不綁定 c= 季度參數，沿用 anime_seasonal.css 的共通結構以支援未來各季） */
+.wrapper {
+    background-color: rgba(0, 0, 0, 0) !important;
+}
+.sec-area .date-title-block .material-icons-round {
+    opacity: 0.5 !important;
+}
+.program-card-block .program-card {
+    background-color: rgba(45, 45, 45, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+.program-card-block .program-card .title-row .btn-link img {
+    filter: brightness(10) !important;
+}
+.program-card-block .program-card .title-row .btn-link:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+.program-card-block .program-card .content-row .theme-img-block {
+    outline-color: rgba(255, 255, 255, 0.2) !important;
+}
+.program-card-block .program-card .content-row .content-text h5 {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+.program-card-block .program-card .content-row .content-text .tag-row .tag {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+.program-card-block .program-card .content-row .intro-block {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.program-card-block .program-card .content-row .intro-block:hover {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+.program-card-block .program-card .content-row .intro-block .intro-text {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+.program-card-block .program-card .content-row .intro-block img {
+    filter: brightness(0.9) !important;
+}
+.program-card-block .program-card .cta-btn-set .btn-intro {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+/*未訂閱按鈕維持原本的粉紅色文字與愛心（避免被上方全頁文字改白蓋掉）*/
+.program-card-block .program-card .cta-btn-set .btn-subscribe:not(.ordered):not(:hover),
+.program-card-block .program-card .cta-btn-set .btn-subscribe:not(.ordered):not(:hover) .material-icons-round {
+    color: #ea7b94 !important;
+}
+.top-btn {
+    background-color: rgba(45, 45, 45, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+.top-btn .material-icons-round {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+.top-btn:hover {
+    border-color: #87dfff !important;
+}
+.top-btn:hover .material-icons-round {
+    color: #87dfff !important;
+}
+footer {
+    background-color: rgba(45, 45, 45, 0.4) !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+/*新番簡介燈箱（標題下方的漸層遮罩、關閉按鈕、連結、若簡介內含 wiki 表格、載入圈）*/
+.dialogify .dialogify__content h5.dialogify_title::before {
+    background-image: linear-gradient(to bottom, rgba(45, 45, 45, 0.95), transparent) !important;
+}
+.dialogify .dialogify__content .dialogify__body a {
+    color: #87dfff !important;
+}
+.dialogify .dialogify__close::before {
+    background-color: rgba(255, 255, 255, 0.7) !important;
+}
+.dialogify .dialogify__close:hover::before {
+    background-color: #fff !important;
+}
+.dialogify .wikiContent :is(td, th) {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #fff !important;
+}
+.classy-load {
+    border-color: rgba(255, 255, 255, 0.25) rgba(255, 255, 255, 0.25) #87dfff !important;
+}
+.theme-title-block {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.btn-newanime-filter .newanime-filter-icon {
+    filter: invert(1) !important;
+}
+.btn-newanime-filter .filter-items::after {
+    border-color: rgba(45, 45, 45, 0.95) transparent transparent rgba(45, 45, 45, 0.95) !important;
 }
 
 /*===== 第三方腳本 =====*/
