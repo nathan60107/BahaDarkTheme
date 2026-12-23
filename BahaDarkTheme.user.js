@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.2
+// @version      1.0.3
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -3574,7 +3574,7 @@ ul.socialShareMenu > li:hover {
    * 文字、框線顏色都是 CSS 變數（RGB 三個數字），直接改變數；背景色要半透明才看得到背景圖片，所以改 class。
    */
   const CSS_TAILWIND = `
-/*文字、框線顏色*/
+/*文字、框線、背景與圖示反轉變數*/
 :root {
     --tw-primary-text: 255 255 255 !important;
     --tw-secondary-text: 255 255 255 !important;
@@ -3584,6 +3584,22 @@ ul.socialShareMenu > li:hover {
     --tw-secondary-border: 102 102 102 !important;
     --tw-tertiary-border: 102 102 102 !important;
     --tw-primary: 36 157 184 !important;
+    --baha-background-color-b1: 18 17 17 !important;
+    --baha-background-color-1-f: 39 39 40 !important;
+    --baha-background-color-2-f: 55 55 58 !important;
+    --baha-background-color-3-f: 68 68 72 !important;
+    --baha-background-color-4-f: 85 85 90 !important;
+    --baha-background-color-5-f: 102 102 108 !important;
+    --tw-base-bg: 39 39 40 !important;
+    --tw-b1-bg: 18 17 17 !important;
+    --tw-f1-bg: 39 39 40 !important;
+    --tw-f2-bg: 55 55 58 !important;
+    --tw-f3-bg: 68 68 72 !important;
+    --tw-f4-bg: 85 85 90 !important;
+    --tw-f5-bg: 102 102 108 !important;
+    --tw-floating-bg: 45 45 45 !important;
+    --icon-filter: sepia(7%) invert(93%) saturate(108%) hue-rotate(211deg) brightness(85%) contrast(91%) !important;
+    --icon-filter-light: invert(100%) sepia(100%) saturate(14%) hue-rotate(238deg) brightness(102%) contrast(106%) !important;
 }
 
 /*最上面的導覽列（統一維持巴哈原本的藍綠色漸層）、左側選單*/
@@ -3605,17 +3621,30 @@ ul.socialShareMenu > li:hover {
 /*背景色*/
 .bg-base-bg,
 .bg-f1-bg,
+.desktop\\:bg-f1-bg,
+.tablet\\:bg-f1-bg,
 .bg-b1-bg,
 .bg-bg-normal,
 .bg-white,
+.bg-common-neutral-white,
 .bg-light-backgroundColor-1F,
+.bg-light-backgroundColor-5F,
 .lg\\:bg-light-backgroundColor-1F {
     background-color: rgba(45, 45, 45, 0.4) !important;
 }
+/*避免巢狀 .bg-f1-bg 疊加造成酒館貼文欄的標題列與卡片深淺不一（外層 .desktop:bg-f1-bg 已有半透明底色）*/
+.desktop\\:bg-f1-bg :is(.bg-f1-bg, .bg-base-bg):not([role="dialog"]):not([role="menu"]):not([role="listbox"]):not([data-side]) {
+    background-color: rgba(0, 0, 0, 0) !important;
+}
 .bg-f2-bg,
 .bg-f3-bg,
+.bg-f4-bg,
+.bg-f5-bg,
 .bg-common-neutral-100,
 .bg-common-neutral-200,
+.bg-gray-100,
+.bg-gray-200,
+.bg-gray-300,
 .hover\\:bg-f1-bg:hover,
 .hover\\:bg-f2-bg:hover {
     background-color: rgba(0, 0, 0, 0.4) !important;
@@ -3637,6 +3666,11 @@ ul.socialShareMenu > li:hover {
 .text-common-neutral-300 {
     color: rgba(255, 255, 255, 0.7) !important;
 }
+/*連結與強調文字（.text-primary / .text-secondary 原本是偏暗的藍綠色，在深色半透明底上較不清楚；排除按鈕背景與停用狀態）*/
+.text-primary:not(.bg-primary),
+.text-secondary:not(.bg-secondary):not(:disabled) {
+    color: #87dfff !important;
+}
 `
 
   /**
@@ -3647,6 +3681,13 @@ ul.socialShareMenu > li:hover {
     forum: `
 ${CSS_MAIN_NAV}
 ${CSS_NOW_CHAT}
+/* 2026-12 補強：改版後的 .main-container 不再包在 #BH-background 裡，補回預設白字繼承與文章列表「互動 / 人氣」數字顏色 */
+.main-container {
+    color: #fff !important;
+}
+.b-list__count__number {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
 /* 2026-11 補強：文章頁右下角的「一樓 / 最新 / TOP / END」快捷按鈕 */
 .baha_quicktool .quicktool.jumpfloor button,
 .baha_quicktool .quicktool.iconbtn {
@@ -3756,6 +3797,7 @@ a:hover > .card__text {
     --tw-primary-border: 229 229 229 !important;
     --tw-secondary-border: 217 217 217 !important;
     --tw-tertiary-border: 245 245 245 !important;
+    --icon-filter: none !important;
 }
 .post-compose__editor:has(.ProseMirror.theme-dark) {
     background-color: rgba(0, 0, 0, 0.4) !important;
@@ -4637,6 +4679,21 @@ ul.BH-menuE li.dropList > a:hover i {
    * @type { Record<string, string> }
    */
   const CSS_HOSTS = {
+    // 巴哈姆特酒館（wall.gamer.com.tw）
+    wall: `
+/*留言輸入框的深色底與提示文字（原本是透明底 + 偏暗的 placeholder:text-primary/50）*/
+article div:has(> textarea) {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+article div:has(> textarea):focus-within {
+    border-color: #87dfff !important;
+}
+article textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+`,
     // GNN 新聞網
     gnn: `
 .GN-topimgBar {
