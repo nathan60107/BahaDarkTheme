@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.3
+// @version      1.0.4
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -3182,6 +3182,13 @@ ul.socialShareMenu > li:hover {
 .msg_container .user-headshot {
     background-color: rgba(0, 0, 0, 0) !important;
 }
+/* 2026-12 補強：新版 .BH-menu.rwd-menu（GNN、哈啦區…）改為 flex 排版，底色改放到外層 #BH-menu-path、內層 .BH-menuE 改透明，避免左側按鈕與右側搜尋欄之間出現透明缺口或疊色 */
+#BH-menu-path.BH-menu.rwd-menu {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+#BH-menu-path.BH-menu.rwd-menu .BH-menuE {
+    background-color: rgba(0, 0, 0, 0) !important;
+}
 `
 
   /**
@@ -3970,10 +3977,33 @@ input:checked ~ .form-check__check {
 .index-fuli__head.text__link:hover {
     color: #fff !important;
 }
-/*用 mask 畫的灰色小圖示（人氣、訂閱數…），已按讚的愛心維持原本的顏色*/
-.info__icon:not(.is-active),
-.service__icon {
+/*用 mask 畫的灰色小圖示（人氣、收藏、訂閱數…）；其餘 .info__icon（.icon-gp、.icon-message、.icon-heart…）與 .service__icon 是 background-image，不能上 background-color（會出現白底方塊）*/
+.info__icon:is(.icon-fire, .icon-mark, .icon-subscribe, .icon-recommend):not(.is-active) {
     background-color: rgba(255, 255, 255, 0.6) !important;
+}
+.info__icon:is(.icon-gp, .icon-message, .icon-info, .icon-x-twitter, .icon-time) {
+    background-color: rgba(0, 0, 0, 0) !important;
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.75;
+}
+.info__icon.icon-menu:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+/*熱門哈拉板、熱門話題右側的愛心按鈕：淺色版 SVG 內建 #F0F0F0 白色圓底，改用官方深色版 SVG*/
+.info__icon.icon-heart {
+    background-color: rgba(0, 0, 0, 0) !important;
+    background-image: url(https://i2.bahamut.com.tw/icon/icon_heart_dark-default.svg) !important;
+}
+.info__icon.icon-heart:hover {
+    background-image: url(https://i2.bahamut.com.tw/icon/icon_heart_dark-hover.svg) !important;
+}
+.info__icon.icon-heart.is-active {
+    background-image: url(https://i2.bahamut.com.tw/icon/icon_heart_dark-active.svg) !important;
+}
+/*熱門哈拉板、熱門話題第 4 名以後的排名數字（原本是 30% 透明的深藍綠色，在深底上太暗）*/
+.section-rank__num:not(.no-1):not(.no-2):not(.no-3) {
+    color: rgba(255, 255, 255, 0.7) !important;
+    opacity: 1 !important;
 }
 `,
     login: `
@@ -4129,10 +4159,26 @@ ${CSS_TAILWIND}
     color: rgba(255, 255, 255, 0.6) !important;
 }
 .dynamic-reply__btn {
-    color: rgba(255, 255, 255, 0.6) !important;
+    background-color: rgba(0, 0, 0, 0) !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.dynamic-reply__btn data,
+.dynamic-reply__btn data.is-active {
+    color: inherit !important;
 }
 .dynamic-reply__btn:hover {
     color: #87dfff !important;
+}
+.dynamic-reply__btn.is-active {
+    color: #ff9f43 !important;
+}
+.dynamic-reply__btn:not(.is-active) .img-gpbp {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+.dynamic-reply-report {
+    filter: invert(1) !important;
+    opacity: 0.7 !important;
 }
 .reply-input,
 .reply-avatar__edit {
@@ -4411,6 +4457,9 @@ select.dropdown-group option {
     border-color: rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
 }
+.HOME-rbox1 h2 a {
+    color: #87dfff !important;
+}
 #searchBtn {
     background-color: rgba(0, 0, 0, 0) !important;
     filter: invert(1);
@@ -4573,9 +4622,9 @@ td.w_mbk,
 .acg-score-date .score-line {
     background-color: rgba(0, 0, 0, 0.4) !important;
 }
-/*舊版排版裡的輸入框與按鈕*/
-.main-container__main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="image"]), select, textarea),
-.BH-lbox button,
+/*舊版排版裡的輸入框與按鈕（用 :where 降低權重並排除新版留言的 textarea 與推/噓/回覆按鈕，避免多出外框或雙重框線）*/
+.main-container__main :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="image"]), select, textarea:not(.reply-avatar__edit)),
+.BH-lbox button:not(.dynamic-reply__btn),
 .BH-rbox button,
 .BH-nodata input {
     background-color: rgba(0, 0, 0, 0.4) !important;
@@ -4609,15 +4658,54 @@ body > .box_gray {
 #bh-banner {
     background-color: rgba(0, 0, 0, 0) !important;
 }
-/*經驗值條的底*/
-.GU-gained2 {
+/*經驗值條的底與公會大廳舊版區塊*/
+.GU-gained2,
+.GU-gained3 {
     background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
 }
-/*文章下方的 GP / 分享列*/
+.GU-gained strong a {
+    color: #87dfff !important;
+}
+.BH-lbox.old-guild-red {
+    background-color: rgba(222, 36, 39, 0.15) !important;
+}
+/*文章下方的 GP / 留言 / 分享列*/
 .shareandmore {
     background-color: rgba(45, 45, 45, 0.9) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
-/*留言輸入框*/
+body.static-appbar .shareandmore {
+    background-color: rgba(0, 0, 0, 0) !important;
+}
+.baha_btn-biglike .likebtn-img:not(.is-active):not(:hover) {
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+.baha_btn-biglike .likebtn-img:not(.is-active):not(:hover) .backpic {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.85 !important;
+}
+.baha_btn-biglike .likebtn-img:is(.is-active, :hover) .backpic {
+    filter: none !important;
+}
+.shareandmore .article-footer_right-btn,
+.shareandmore .article-footer_right-btn p,
+.shareandmore .sharebtn-container_collapse-share,
+.shareandmore .sharebtn-container_collapse-share p,
+.shareandmore .sharebtn-container_collapse .fa-share-alt {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+.shareandmore .article-footer_right-btn img {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.85 !important;
+}
+.shareandmore .baha-hoverbtn-features svg .dot {
+    fill: rgba(255, 255, 255, 0.8) !important;
+}
+.shareandmore .baha-hoverbtn-features svg:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+/*留言輸入框（內層 textarea 去除邊框，避免和外層 .reply-avatar__input 形成雙重框線）*/
 .reply-avatar__input {
     background-color: rgba(0, 0, 0, 0.4) !important;
     border-color: rgba(255, 255, 255, 0.4) !important;
@@ -4625,6 +4713,7 @@ body > .box_gray {
 }
 .reply-avatar__input textarea {
     background-color: rgba(0, 0, 0, 0) !important;
+    border: none !important;
     color: #fff !important;
 }
 .dynamic-reply__inner .toggle__trigger,
@@ -4703,6 +4792,10 @@ article textarea::placeholder {
     background-color: rgba(45, 45, 45, 0.4) !important;
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
+}
+.gnn-preferred-source:hover {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: #87dfff !important;
 }
 .GN-lbox2E {
     background-color: rgba(0, 0, 0, 0.4) !important;
