@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.4
+// @version      1.0.5
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -2911,13 +2911,20 @@ input.gsc-input {
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     color: #fff !important;
 }
-.mes-sticker-slide .slick-arrow {
+.mes-sticker-slide .slick-arrow,
+.mes-sticker-slide .swiper-button-prev,
+.mes-sticker-slide .swiper-button-next {
     background-color: rgba(0, 0, 0, 0.4) !important;
     border-color: rgba(255, 255, 255, 0.2) !important;
     color: #fff !important;
 }
-.mes-sticker-slide .slick-arrow:hover {
+.mes-sticker-slide .slick-arrow:hover,
+.mes-sticker-slide .swiper-button-prev:hover,
+.mes-sticker-slide .swiper-button-next:hover {
     background-color: rgba(255, 255, 255, 0.15) !important;
+}
+.sticker-title a {
+    color: #87dfff !important;
 }
 /* 2026-11 補強：編輯器工具列滑鼠移入、點開才會出現的內容 */
 .top-editor__icongroup .editor-button,
@@ -4323,7 +4330,14 @@ select.dropdown-group option {
 }
 .main-sidebar_header-l {
     background-color: rgba(45, 45, 45, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     color: #fff !important;
+}
+.main-sidebar_header-l .sideburgericon-image {
+    fill: rgba(255, 255, 255, 0.85) !important;
+}
+.main-sidebar_header-l:hover .sideburgericon-image {
+    fill: #87dfff !important;
 }
 .main-sidebar_left .sidebar_section {
     border-color: rgba(255, 255, 255, 0.2) !important;
@@ -4343,8 +4357,28 @@ select.dropdown-group option {
 .side_nav a.active span {
     color: #87dfff !important;
 }
-.side_nav .side_icon {
-    filter: invert(1) hue-rotate(180deg);
+/*側邊欄圖示原本是中間灰，單用 invert(1) 仍偏暗，未選中時改用 brightness(0) invert(1) 轉亮白，移入/選中維持原本彩色*/
+.side_nav a:not(:hover):not(.is-active):not(.active) .side_icon {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.75 !important;
+}
+.side_nav a:is(:hover, .is-active, .active) .side_icon {
+    filter: none !important;
+    opacity: 1 !important;
+}
+/*設定頁表格（貼圖排序、裝置管理、捷徑設定、創作者後台清單…）的表頭、次要說明與滑鼠移入列*/
+.device-list thead th,
+.member-list thead th {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.device-list :is(th, td) small:not(.color-red),
+.member-list :is(th, td) small:not(.color-red) {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+.device-list tbody tr:hover,
+.member-list tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.4) !important;
 }
 .box-bg_gray {
     background-color: rgba(0, 0, 0, 0.4) !important;
