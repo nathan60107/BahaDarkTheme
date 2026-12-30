@@ -3,7 +3,7 @@
 // @description  巴哈姆特全站（哈啦區、首頁、小屋、GNN、動畫瘋…）的深色主題，可從選單設定隨機背景圖片。延續 hbl917070（深海異音）的「css-巴哈姆特深色主題」。
 // @namespace    nathan60107
 // @author       nathan60107(貝果), hbl917070(深海異音)
-// @version      1.0.5
+// @version      1.0.6
 // @homepage     https://home.gamer.com.tw/creationCategory.php?owner=nathan60107&c=425332
 // @match        https://*.gamer.com.tw/*
 // @icon         https://i2.bahamut.com.tw/apple-touch-icon-144x144.png
@@ -3399,6 +3399,21 @@ ul.socialShareMenu > li:hover {
     background-color: rgba(45, 45, 45, 0.95) !important;
     border: 2px solid #249db8 !important;
     color: #fff !important;
+}
+/*第三方腳本「巴哈修正面板」：頂端列補回的推薦 / 訂閱下拉面板*/
+.bnx-panel {
+    --bnx-bg: rgba(45, 45, 45, 0.95) !important;
+    --bnx-fg: #fff !important;
+    --bnx-border: rgba(255, 255, 255, 0.2) !important;
+    --bnx-sep: rgba(255, 255, 255, 0.15) !important;
+    --bnx-hover: rgba(0, 0, 0, 0.4) !important;
+    --bnx-new: rgba(17, 170, 193, 0.2) !important;
+    --bnx-img-bg: rgba(0, 0, 0, 0.4) !important;
+    --bnx-accent: #87dfff !important;
+    --bnx-muted: rgba(255, 255, 255, 0.6) !important;
+    --bnx-btn-border: rgba(255, 255, 255, 0.4) !important;
+    --bnx-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+    border: 2px solid #249db8 !important;
 }
 .member-service__heading,
 .notice-popover__item,
